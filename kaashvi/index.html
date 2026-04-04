@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>For Kaashvi | Version 3.0</title>
+    <title>For Kaashvi | Version 3.1</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -166,8 +166,13 @@
     <div id="cinema-overlay" onclick="startExperience()">
         <p class="text-white handwritten text-3xl md:text-5xl mb-8 animate-pulse">For the 'Only One'...</p>
         <button class="flex flex-col items-center gap-4 text-white hover:text-rose-400 transition group relative z-10 cursor-pointer">
-            <i data-lucide="play-circle" class="w-16 h-16 md:w-20 md:h-20 text-rose-500 fill-rose-500 group-hover:scale-110 transition-transform"></i>
-            <span class="serif-italic text-xl tracking-wide">Tap to Premiere</span>
+            
+            <svg viewBox="0 0 100 100" class="w-20 h-20 md:w-24 md:h-24 group-hover:scale-110 transition-transform drop-shadow-[0_0_15px_rgba(244,63,94,0.5)]">
+                <circle cx="50" cy="50" r="50" fill="#f43f5e" />
+                <polygon points="40,30 40,70 70,50" fill="white" />
+            </svg>
+
+            <span class="serif-italic text-xl tracking-wide mt-2">Tap to Premiere</span>
         </button>
         <p class="absolute bottom-6 cinema-title text-[10px] md:text-xs">SYSTEM: NEVER_SAD // VERSION: KAASHVI_SYNC.05</p>
     </div>
@@ -276,7 +281,7 @@
             document.getElementById('content').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // The Typewriter Effect Logic (Added <br><br> for perfect paragraphs)
+        // The Typewriter Effect Logic
         const letterText = "Dekh I know we've only known each other for a short while, and honestly it sounds kind of filmy, but with you everything just feels right.<br><br>Ever since we started talking it's like I've forgotten sadness as an emotion. With you I can keep talking for hours and hours, it'll never end. To be honest, tune jo bhi apni photos and videos bheji hain merko aaj tk, I've already seen each one about a hundred times.<br><br>I've been hurt before, and you have too... But Kaashvi, you make me want to try again. It feels like I won't get hurt this time. I don't know a lot about you, but from what I know I want to know you better. I want to be there for you.<br><br>Dekh I'm not denying ki problems nhi aayengi, pr aayengi bhi to we'll deal with them together. So if I make you feel like that too... will you be my girlfriend?";
         
         const typeTarget = document.getElementById('typewriter-text');
@@ -286,7 +291,6 @@
 
         function typeWriter() {
             if (typeIndex < letterText.length) {
-                // Safely handle the HTML <br><br> breaks
                 if(letterText.substring(typeIndex, typeIndex + 8) === '<br><br>') {
                     typeTarget.innerHTML += '<br><br>';
                     typeIndex += 8;
@@ -340,7 +344,6 @@
             if (noCount < noPhrases.length - 1) {
                 noBtn.innerText = noPhrases[noCount];
                 noCount++;
-                // Slightly reduced scale increment to prevent mobile overflow bugs
                 yesScale += 0.25; 
                 yesBtn.style.transform = `scale(${yesScale})`;
                 noBtn.style.transform = `scale(${1 - (noCount * 0.15)})`;
