@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Kaashvi | Version 3.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@300;400;600&family=Crimson+Pro:italic,wght@0,400;1,400&family=Monoton&display=swap');
+        
+        :root {
+            --cinema-black: #050000;
+            --rose-white: #fff5f5;
+            --primary-rose: #ff6b6b;
+        }
+
+        body {
+            background-color: var(--rose-white);
+            color: #4a1d1d;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            cursor: auto; 
+        }
+
+        .handwritten { font-family: 'Dancing Script', cursive; }
+        .serif-italic { font-family: 'Crimson Pro', serif; font-style: italic; }
+        .cinema-title { font-family: 'Monoton', cursive; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.4; }
+
+        /* The Cinematic Black Curtain */
+        #cinema-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: var(--cinema-black);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: all 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        #cinema-overlay.hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none; 
+        }
+
+        /* Ambient Bokeh Background */
+        .bokeh-particle {
+            position: fixed; 
+            background: rgba(255, 107, 107, 0.25);
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(6px);
+            animation: float-bokeh 10s ease-in-out infinite;
+            z-index: -10;
+        }
+
+        @keyframes float-bokeh {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.2; }
+            50% { transform: translateY(-40px) scale(1.3); opacity: 0.6; }
+        }
+
+        /* Bug-Free Glow Cursor Trail (Desktop Only) */
+        #cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,107,107,0.15) 0%, rgba(255,107,107,0) 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none; 
+            z-index: 9998;
+            transition: opacity 0.5s ease;
+        }
+
+        @media (max-width: 1024px) { #cursor-glow { display: none; } }
+
+        /* Audio Visualizer */
+        .visualizer {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            gap: 3px;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 1s ease;
+            pointer-events: none;
+        }
+        .visualizer.active { opacity: 1; }
+        .bar {
+            width: 4px;
+            height: 15px;
+            background-color: var(--primary-rose);
+            border-radius: 2px;
+            animation: pulse-bar 1s infinite ease-in-out;
+        }
+        .bar:nth-child(2) { animation-delay: 0.2s; }
+        .bar:nth-child(3) { animation-delay: 0.4s; }
+        .bar:nth-child(4) { animation-delay: 0.1s; }
+
+        @keyframes pulse-bar {
+            0%, 100% { height: 5px; opacity: 0.5; }
+            50% { height: 20px; opacity: 1; }
+        }
+
+        /* Letter Styling */
+        .letter-bg {
+            background: #ffffff;
+            background-image: radial-gradient(#ffe4e4 1px, transparent 1px);
+            background-size: 20px 20px;
+            box-shadow: 0 10px 40px rgba(153, 27, 27, 0.08);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        .letter-bg:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(153, 27, 27, 0.15);
+        }
+
+        /* Typewriter Cursor blinking */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: var(--primary-rose);
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Button Animations */
+        #yes-button { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-origin: center; }
+        #no-button { transition: all 0.3s ease; }
+        
+        /* The Hover Tremble for "No" */
+        #no-button:hover { animation: tremble 0.3s infinite; }
+        @keyframes tremble {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            25% { transform: translate(-1px, -1px) rotate(-1deg); }
+            50% { transform: translate(1px, -1px) rotate(1deg); }
+            75% { transform: translate(-1px, 1px) rotate(-1deg); }
+            100% { transform: translate(1px, 1px) rotate(0deg); }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <script>
+        console.log("%cHello Kaashvi! 🍜", "color: #ff6b6b; font-size: 24px; font-weight: bold; font-family: cursive;");
+        console.log("%cIf you're reading this, it means you're checking my code. Just wanted to document officially that you are the best thing that ever happened to me. - Aks 🤌🏻", "color: #4a1d1d; font-size: 16px;");
+    </script>
+
+    <div id="cursor-glow"></div>
+
+    <div class="visualizer" id="audio-visualizer">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
+    <div id="cinema-overlay" onclick="startExperience()">
+        <p class="text-white handwritten text-3xl md:text-5xl mb-8 animate-pulse">For the 'Only One'...</p>
+        <button class="flex flex-col items-center gap-4 text-white hover:text-rose-400 transition group relative z-10 cursor-pointer">
+            <i data-lucide="play-circle" class="w-16 h-16 md:w-20 md:h-20 text-rose-500 fill-rose-500 group-hover:scale-110 transition-transform"></i>
+            <span class="serif-italic text-xl tracking-wide">Tap to Premiere</span>
+        </button>
+        <p class="absolute bottom-6 cinema-title text-[10px] md:text-xs">SYSTEM: NEVER_SAD // VERSION: KAASHVI_SYNC.05</p>
+    </div>
+
+    <audio id="proposal-audio" loop>
+        <source src="https://theaksdev.com/proposal-acoustic.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="bokeh-container" class="fixed inset-0 overflow-hidden pointer-events-none -z-10"></div>
+
+    <section class="min-h-[100dvh] flex flex-col items-center justify-center p-6 text-center">
+        <div class="fade-in visible" id="hero">
+            <i data-lucide="heart" class="w-12 h-12 text-rose-400 mx-auto fill-rose-400 animate-pulse mb-8 shadow-rose"></i>
+            <h1 class="text-6xl md:text-8xl font-bold text-rose-900 mb-6 handwritten drop-shadow-sm">Hi Kaashvi,</h1>
+            <p class="text-rose-700/80 text-xl md:text-2xl serif-italic italic px-4">I built something small to tell you something big.</p>
+            <button onclick="scrollToContent()" class="mt-20 text-rose-400 hover:text-rose-600 transition animate-bounce cursor-pointer">
+                <i data-lucide="chevron-down" class="w-12 h-12 mx-auto"></i>
+            </button>
+        </div>
+    </section>
+
+    <section id="content" class="min-h-[100dvh] py-16 px-4 md:px-6 flex items-center justify-center">
+        <div class="fade-in letter-bg max-w-2xl w-full p-8 md:p-12 rounded-xl relative">
+            <div class="absolute top-6 right-6 md:top-8 md:right-8 border-2 border-rose-200 p-1 md:p-2 rotate-12 opacity-50">
+                <p class="text-[10px] md:text-xs text-rose-900 font-bold uppercase tracking-widest">A.G. Code</p>
+            </div>
+
+            <div class="serif-italic text-xl md:text-2xl leading-relaxed text-rose-900/90 mt-6 min-h-[350px]">
+                <p id="typewriter-text" class=""></p>
+            </div>
+            
+            <div class="mt-8 text-right handwritten text-4xl text-rose-500 opacity-0 transition-opacity duration-1000" id="signature">
+                - Akshaj
+            </div>
+        </div>
+    </section>
+
+    <section class="min-h-[100dvh] flex flex-col items-center justify-center py-12 px-4 overflow-hidden relative">
+        <div class="fade-in text-center w-full z-10" id="final-step">
+            <h2 class="text-5xl md:text-7xl font-bold text-rose-900 mb-12 handwritten drop-shadow-sm">Will you be my girlfriend?</h2>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 mt-8 relative w-full h-auto md:h-64">
+                <button id="yes-button" onclick="handleYes()" class="cursor-pointer bg-gradient-to-r from-rose-400 to-rose-600 hover:from-rose-500 hover:to-rose-700 text-white px-12 py-5 rounded-full font-bold text-xl md:text-2xl shadow-xl shadow-rose-200 z-10 w-full md:w-72 transform hover:scale-105">
+                    Yes, absolutely! ❤️
+                </button>
+                <button id="no-button" onclick="handleNo()" class="cursor-pointer bg-white text-rose-400 px-8 py-4 rounded-full font-bold text-lg border-2 border-rose-100 shadow-sm z-0 w-full md:w-72 relative">
+                    No
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+
+        // Glow Cursor Follower Fix 
+        const cursorGlow = document.getElementById('cursor-glow');
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateGlow() {
+            cursorGlow.style.left = mouseX + 'px';
+            cursorGlow.style.top = mouseY + 'px';
+            requestAnimationFrame(animateGlow);
+        }
+        animateGlow();
+
+        // Audio & Visualizer Logic
+        const audio = document.getElementById('proposal-audio');
+        const visualizer = document.getElementById('audio-visualizer');
+        
+        function startExperience() {
+            const overlay = document.getElementById('cinema-overlay');
+            overlay.classList.add('hidden');
+            
+            visualizer.classList.add('active');
+            audio.volume = 0.4;
+            audio.play().catch(e => console.log("User must interact first."));
+            createBokehParticles();
+        }
+
+        // Bokeh Particles
+        function createBokehParticles() {
+            const container = document.getElementById('bokeh-container');
+            const particleCount = window.innerWidth < 768 ? 15 : 30;
+            for(let i=0; i<particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('bokeh-particle');
+                const size = Math.random() * 40 + 10;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                particle.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                particle.style.animationDelay = (Math.random() * 4) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        function scrollToContent() {
+            document.getElementById('content').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // The Typewriter Effect Logic (Added <br><br> for perfect paragraphs)
+        const letterText = "Dekh I know we've only known each other for a short while, and honestly it sounds kind of filmy, but with you everything just feels right.<br><br>Ever since we started talking it's like I've forgotten sadness as an emotion. With you I can keep talking for hours and hours, it'll never end. To be honest, tune jo bhi apni photos and videos bheji hain merko aaj tk, I've already seen each one about a hundred times.<br><br>I've been hurt before, and you have too... But Kaashvi, you make me want to try again. It feels like I won't get hurt this time. I don't know a lot about you, but from what I know I want to know you better. I want to be there for you.<br><br>Dekh I'm not denying ki problems nhi aayengi, pr aayengi bhi to we'll deal with them together. So if I make you feel like that too... will you be my girlfriend?";
+        
+        const typeTarget = document.getElementById('typewriter-text');
+        const signature = document.getElementById('signature');
+        let typeIndex = 0;
+        let isTyping = false;
+
+        function typeWriter() {
+            if (typeIndex < letterText.length) {
+                // Safely handle the HTML <br><br> breaks
+                if(letterText.substring(typeIndex, typeIndex + 8) === '<br><br>') {
+                    typeTarget.innerHTML += '<br><br>';
+                    typeIndex += 8;
+                } else {
+                    typeTarget.innerHTML += letterText.charAt(typeIndex);
+                    typeIndex++;
+                }
+                
+                let typeSpeed = Math.random() * 30 + 20;
+                setTimeout(typeWriter, typeSpeed);
+            } else {
+                typeTarget.classList.remove('typing-cursor');
+                signature.style.opacity = "1";
+            }
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if(entry.target.id === 'content' && !isTyping) {
+                        isTyping = true;
+                        typeTarget.classList.add('typing-cursor');
+                        setTimeout(typeWriter, 800);
+                    }
+                }
+            });
+        }, { threshold: 0.3 });
+        
+        document.querySelectorAll('.fade-in, #content').forEach(el => observer.observe(el));
+
+        // The "Strong Noodle" Guilt-Trip Button Logic
+        const noBtn = document.getElementById('no-button');
+        const yesBtn = document.getElementById('yes-button');
+        
+        const noPhrases = [
+            "Are you sure? 🤨",
+            "But the yaps! 😭",
+            "I like you stupid!! 🤌🏻",
+            "Seriously?! 🥀",
+            "Okay, I'm disabling this button. 💔",
+            "Just click Yes already Pgl."
+        ];
+        
+        let noCount = 0;
+        let yesScale = 1;
+
+        function handleNo() {
+            if ('vibrate' in navigator) navigator.vibrate([50, 50, 50]); 
+            
+            if (noCount < noPhrases.length - 1) {
+                noBtn.innerText = noPhrases[noCount];
+                noCount++;
+                // Slightly reduced scale increment to prevent mobile overflow bugs
+                yesScale += 0.25; 
+                yesBtn.style.transform = `scale(${yesScale})`;
+                noBtn.style.transform = `scale(${1 - (noCount * 0.15)})`;
+            } else {
+                noBtn.innerText = noPhrases[noPhrases.length - 1];
+                noBtn.style.opacity = "0.2";
+                noBtn.style.pointerEvents = "none"; 
+                yesScale += 0.5;
+                yesBtn.style.transform = `scale(${yesScale})`;
+                yesBtn.innerHTML = "I KNEW YOU WANTED TO CLICK THIS! ❤️";
+            }
+        }
+
+        // The Final Launch Sequence
+        function handleYes() {
+            document.body.innerHTML = `
+                <div class="min-h-[100dvh] flex flex-col items-center justify-center text-center p-6 bg-rose-50 overflow-hidden relative">
+                    <h1 class="text-6xl md:text-8xl mb-6 handwritten text-rose-600 animate-bounce z-10 drop-shadow-lg">YAY! ❤️</h1>
+                    <p class="text-2xl md:text-4xl serif-italic text-rose-800 px-4 z-10 font-bold">The best decision ever.</p>
+                    <p class="text-lg md:text-xl text-rose-600/80 px-4 mt-4 z-10">Now go drink some water, Pgl. 🤌🏻</p>
+                    <div class="mt-12 z-10">
+                         <i data-lucide="heart" class="w-24 h-24 text-rose-500 fill-rose-500 mx-auto animate-pulse"></i>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+            
+            // Celebration Hearts
+            for(let i=0; i<60; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    heart.style.transition = 'all 2s ease-out';
+                    heart.style.zIndex = '50';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.style.transform = `translateY(-120vh) rotate(${Math.random() * 360}deg)`;
+                        heart.style.opacity = '0';
+                    }, 50);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
