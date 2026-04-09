@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kaashvi & Aks | 1-Week Sync</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;600&family=Crimson+Pro:italic,wght@0,400;0,600&family=Space+Mono:wght@400;700&display=swap');
+        
+        :root {
+            --cinema-black: #050505;
+            --rose-primary: #f43f5e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #3f1d1d;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background: #fff0f2;
+        }
+
+        /* Animated Aurora Background - Fixed for Mobile (dvh) */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100dvh;
+            background: radial-gradient(circle at 15% 50%, rgba(255, 205, 210, 0.4), transparent 50%),
+                        radial-gradient(circle at 85% 30%, rgba(254, 226, 226, 0.6), transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(253, 164, 175, 0.3), transparent 50%);
+            filter: blur(60px);
+            z-index: -2;
+            animation: auroraShift 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraShift {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1) translate(20px, -20px); }
+        }
+
+        .handwritten { font-family: 'Dancing Script', cursive; }
+        .serif-italic { font-family: 'Crimson Pro', serif; font-style: italic; }
+        .tech-font { font-family: 'Space Mono', monospace; }
+
+        /* Cinematic Overlay */
+        #cinema-overlay {
+            position: fixed; inset: 0;
+            background-color: var(--cinema-black);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 9999;
+            transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1), opacity 1.2s ease;
+        }
+        #cinema-overlay.hidden {
+            transform: translateY(-100%); opacity: 0; pointer-events: none;
+        }
+
+        /* Premium Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px rgba(244, 63, 94, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-4px) scale(1.01); /* Reduced scale for mobile safety */
+            box-shadow: 0 15px 40px rgba(244, 63, 94, 0.15);
+            border: 1px solid rgba(255, 255, 255, 1);
+        }
+        
+        @media (min-width: 768px) {
+            .glass-card:hover { transform: translateY(-8px) scale(1.02); }
+        }
+
+        /* Start Button Sonar Pulse */
+        .sonar-ring {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--rose-primary);
+            animation: sonar 2s linear infinite;
+            opacity: 0;
+        }
+        .sonar-ring:nth-child(2) { animation-delay: 1s; }
+
+        @keyframes sonar {
+            0% { width: 80px; height: 80px; opacity: 0.8; }
+            100% { width: 180px; height: 180px; opacity: 0; border-width: 1px; }
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0; transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* Floating Ambient Hearts */
+        .ambient-heart {
+            position: absolute; pointer-events: none;
+            color: rgba(244, 63, 94, 0.15);
+            animation: floatUp 15s linear infinite;
+            z-index: -1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100dvh) scale(0.5) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-20dvh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* Typewriter Cursor */
+        .typing-cursor::after {
+            content: '|'; color: var(--rose-primary);
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Timeline Graphics */
+        .timeline-line {
+            position: absolute; left: 50%; top: 0; bottom: 0;
+            width: 3px; 
+            background: linear-gradient(to bottom, transparent, #f43f5e, #fda4af, transparent);
+            transform: translateX(-50%); z-index: 0;
+            opacity: 0.6;
+        }
+        @media (max-width: 768px) {
+            .timeline-line { left: 24px; transform: none; }
+        }
+
+        /* Button Shine Effect */
+        .shine-effect {
+            position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-20deg);
+            transition: all 0.7s ease;
+        }
+        button:hover .shine-effect { left: 200%; }
+
+    </style>
+</head>
+<body class="relative min-h-screen">
+
+    <div class="aurora-bg"></div>
+    <div id="ambient-bg" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <audio id="bg-audio" loop>
+        <source src="https://theaksdev.com/unjaana-acoustic.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="cinema-overlay" onclick="startSync()">
+        <div class="w-full flex flex-col items-center justify-center z-10 text-center px-4">
+            <p id="boot-text" class="text-rose-500 tech-font text-xs md:text-base tracking-[0.2em] md:tracking-[0.3em] mb-12 animate-pulse">INITIALIZING KAASHVI_SYNC.07...</p>
+            
+            <button class="relative flex flex-col items-center justify-center gap-6 text-white hover:text-rose-300 transition group cursor-pointer outline-none mx-auto">
+                <div class="relative flex items-center justify-center w-20 h-20 md:w-24 md:h-24">
+                    <div class="sonar-ring"></div>
+                    <div class="sonar-ring"></div>
+                    
+                    <svg viewBox="0 0 100 100" class="w-16 h-16 md:w-20 md:h-20 relative z-10 group-hover:scale-110 transition-transform drop-shadow-[0_0_20px_rgba(244,63,94,0.8)]">
+                        <circle cx="50" cy="50" r="50" fill="#f43f5e" />
+                        <polygon points="42,32 42,68 68,50" fill="white" />
+                    </svg>
+                </div>
+                <span class="serif-italic text-xl md:text-2xl tracking-wider font-light drop-shadow-md">Tap to Premiere</span>
+            </button>
+        </div>
+    </div>
+
+    <main class="relative z-10 hidden" id="main-content">
+        
+        <header class="fixed top-0 w-full glass-card border-b border-rose-100/50 z-50 py-3 px-4 md:px-6 flex justify-between items-center rounded-none shadow-sm">
+            <div class="flex items-center gap-2">
+                <div class="relative flex h-2 w-2 md:h-3 md:w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 md:h-3 md:w-3 bg-rose-500"></span>
+                </div>
+                <span class="tech-font text-[10px] md:text-sm tracking-widest text-rose-800 font-bold ml-1 md:ml-2">SYSTEM: NEVER_SAD</span>
+            </div>
+            <div class="tech-font text-[10px] md:text-sm text-rose-600 font-semibold bg-white/50 px-2 md:px-3 py-1 rounded-full border border-rose-200 flex items-center">
+                KAASHVI <i data-lucide="arrow-left-right" class="w-3 h-3 mx-1"></i> AKSHAJ
+            </div>
+        </header>
+
+        <section class="min-h-[95dvh] flex flex-col items-center justify-center pt-24 px-4 text-center">
+            <div class="fade-up inline-block p-4 md:p-5 rounded-full bg-white/60 shadow-lg border border-rose-100 mb-6 pulse-glow">
+                <i data-lucide="infinity" class="w-8 h-8 md:w-10 md:h-10 text-rose-500"></i>
+            </div>
+            <h1 class="fade-up text-6xl md:text-9xl font-bold text-rose-900 mb-2 md:mb-4 handwritten drop-shadow-md" style="transition-delay: 100ms;">One Week.</h1>
+            <p class="fade-up text-xl md:text-4xl serif-italic text-rose-700 mb-12 md:mb-16" style="transition-delay: 200ms;">Of the best decision I ever made.</p>
+            
+            <div class="fade-up w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6" style="transition-delay: 300ms;">
+                
+                <div class="glass-card p-6 md:p-8 rounded-3xl flex flex-col items-center group cursor-default">
+                    <div class="p-3 bg-rose-100 rounded-full mb-3 md:mb-4 group-hover:bg-rose-200 transition-colors"><i data-lucide="clock" class="w-6 h-6 md:w-7 md:h-7 text-rose-500"></i></div>
+                    <span class="tech-font text-2xl md:text-3xl font-bold text-rose-900">168</span>
+                    <span class="text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-rose-500 mt-2">Hours of Us</span>
+                </div>
+                
+                <div class="glass-card p-6 md:p-8 rounded-3xl flex flex-col items-center group cursor-default">
+                    <div class="p-3 bg-rose-100 rounded-full mb-3 md:mb-4 group-hover:bg-rose-200 transition-colors"><i data-lucide="message-circle-heart" class="w-6 h-6 md:w-7 md:h-7 text-rose-500"></i></div>
+                    <span class="tech-font text-2xl md:text-3xl font-bold text-rose-900">∞</span>
+                    <span class="text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-rose-500 mt-2">Hours of Yaps</span>
+                </div>
+                
+                <div class="glass-card p-6 md:p-8 rounded-3xl flex flex-col items-center group cursor-default">
+                    <div class="p-3 bg-rose-100 rounded-full mb-3 md:mb-4 group-hover:bg-rose-200 transition-colors"><i data-lucide="thermometer" class="w-6 h-6 md:w-7 md:h-7 text-rose-500"></i></div>
+                    <span class="tech-font text-2xl md:text-3xl font-bold text-rose-900">102°</span>
+                    <span class="text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-rose-500 mt-2">Day 1 Fever</span>
+                </div>
+                
+            </div>
+        </section>
+
+        <section class="py-16 md:py-24 px-4 relative max-w-5xl mx-auto overflow-hidden">
+            <div class="text-center mb-16 md:mb-20 fade-up">
+                <h2 class="handwritten text-4xl md:text-7xl text-rose-900 drop-shadow-sm">The Server Logs</h2>
+                <p class="serif-italic text-lg md:text-xl text-rose-600 mt-2 md:mt-3 font-semibold">Documenting 7 days of absolute cinema.</p>
+            </div>
+
+            <div class="relative">
+                <div class="timeline-line"></div>
+                
+                <div class="flex flex-col md:flex-row items-center justify-between w-full mb-12 md:mb-28 fade-up">
+                    <div class="w-full md:w-[45%] text-left md:text-right pr-0 md:pr-12 pl-16 md:pl-0">
+                        <div class="glass-card p-5 md:p-8 rounded-2xl md:rounded-3xl">
+                            <h3 class="text-xl md:text-2xl font-bold text-rose-900 mb-2">V3.1 Deployed</h3>
+                            <p class="text-rose-700 text-sm md:text-base leading-relaxed font-medium">You clicked "Yes." My entire system crashed with pure dopamine. I stayed up until 4 AM and immediately got a fever. Worth it. ❤️</p>
+                        </div>
+                    </div>
+                    <div class="absolute left-6 md:left-1/2 w-12 h-12 md:w-14 md:h-14 bg-white border-4 border-rose-300 rounded-full flex items-center justify-center transform -translate-x-1/2 shadow-[0_0_20px_rgba(244,63,94,0.3)] z-10">
+                        <i data-lucide="heart" class="w-5 h-5 md:w-6 md:h-6 text-rose-500 fill-rose-500"></i>
+                    </div>
+                    <div class="w-full md:w-[45%]"></div>
+                </div>
+
+                <div class="flex flex-col md:flex-row-reverse items-center justify-between w-full mb-12 md:mb-28 fade-up">
+                    <div class="w-full md:w-[45%] text-left pl-16 md:pl-12">
+                        <div class="glass-card p-5 md:p-8 rounded-2xl md:rounded-3xl">
+                            <h3 class="text-xl md:text-2xl font-bold text-rose-900 mb-2">The "Scary" Era Begins</h3>
+                            <p class="text-rose-700 text-sm md:text-base leading-relaxed font-medium">You yelled at me for being awake, reminded me to drink water, and officially activated full Healer mode. The hypocrisy is uncanny.</p>
+                        </div>
+                    </div>
+                    <div class="absolute left-6 md:left-1/2 w-12 h-12 md:w-14 md:h-14 bg-white border-4 border-rose-300 rounded-full flex items-center justify-center transform -translate-x-1/2 shadow-[0_0_20px_rgba(244,63,94,0.3)] z-10">
+                        <i data-lucide="coffee" class="w-5 h-5 md:w-6 md:h-6 text-rose-500"></i>
+                    </div>
+                    <div class="w-full md:w-[45%]"></div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-between w-full mb-12 md:mb-28 fade-up">
+                    <div class="w-full md:w-[45%] text-left md:text-right pr-0 md:pr-12 pl-16 md:pl-0">
+                        <div class="glass-card p-5 md:p-8 rounded-2xl md:rounded-3xl">
+                            <h3 class="text-xl md:text-2xl font-bold text-rose-900 mb-2">Root Admin Handover</h3>
+                            <p class="text-rose-700 text-sm md:text-base leading-relaxed font-medium">I gave you the Instagram password. The Meta firewall panicked. I want you to interfere in my life, block anyone who makes you feel jealous, simply because you have rights over me now.</p>
+                        </div>
+                    </div>
+                    <div class="absolute left-6 md:left-1/2 w-12 h-12 md:w-14 md:h-14 bg-white border-4 border-rose-300 rounded-full flex items-center justify-center transform -translate-x-1/2 shadow-[0_0_20px_rgba(244,63,94,0.3)] z-10">
+                        <i data-lucide="key" class="w-5 h-5 md:w-6 md:h-6 text-rose-500"></i>
+                    </div>
+                    <div class="w-full md:w-[45%]"></div>
+                </div>
+
+                <div class="flex flex-col md:flex-row-reverse items-center justify-between w-full mb-12 md:mb-28 fade-up">
+                    <div class="w-full md:w-[45%] text-left pl-16 md:pl-12">
+                        <div class="glass-card p-5 md:p-8 rounded-2xl md:rounded-3xl">
+                            <h3 class="text-xl md:text-2xl font-bold text-rose-900 mb-2">Music & Voice Notes</h3>
+                            <p class="text-rose-700 text-sm md:text-base leading-relaxed font-medium">Singing every note just for you. We never even realised when all the love songs just became about us. Teri awaaz sunke, it's as if the whole world has gone silent.</p>
+                        </div>
+                    </div>
+                    <div class="absolute left-6 md:left-1/2 w-12 h-12 md:w-14 md:h-14 bg-white border-4 border-rose-300 rounded-full flex items-center justify-center transform -translate-x-1/2 shadow-[0_0_20px_rgba(244,63,94,0.3)] z-10">
+                        <i data-lucide="music" class="w-5 h-5 md:w-6 md:h-6 text-rose-500"></i>
+                    </div>
+                    <div class="w-full md:w-[45%]"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-20 px-4 flex justify-center">
+            <div class="glass-card max-w-4xl w-full p-6 sm:p-8 md:p-16 rounded-3xl md:rounded-[2.5rem] relative fade-up border-2 border-white shadow-2xl">
+                <div class="absolute -top-6 -right-6 md:-top-8 md:-right-8 text-rose-300/40">
+                    <i data-lucide="quote" class="w-20 h-20 md:w-32 md:h-32"></i>
+                </div>
+                <h2 class="handwritten text-4xl md:text-5xl text-rose-600 mb-6 md:mb-8 font-bold">Dear Kaashu,</h2>
+                <div class="serif-italic text-xl md:text-3xl leading-relaxed text-rose-900/90 min-h-[250px] font-medium">
+                    <p id="typewriter-text"></p>
+                </div>
+                <div class="mt-8 md:mt-12 text-right handwritten text-3xl md:text-5xl text-rose-500 font-bold opacity-0 transition-opacity duration-1000" id="signature">
+                    Yours, Akshu
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 md:py-32 px-4 flex flex-col items-center justify-center text-center fade-up" id="love-lock-section">
+            <div class="inline-flex items-center gap-2 bg-rose-100 text-rose-600 px-3 py-2 md:px-4 md:py-2 rounded-full mb-4 md:mb-6 tech-font text-[10px] md:text-xs font-bold border border-rose-200">
+                <div class="w-2 h-2 bg-rose-500 rounded-full animate-pulse"></div> INITIATE CONNECTION PROTOCOL
+            </div>
+            <h2 class="text-4xl md:text-6xl font-bold text-rose-900 mb-8 md:mb-12 handwritten drop-shadow-md">Lock in Week 2?</h2>
+            
+            <button id="lock-btn" onclick="executeLoveLock()" class="relative overflow-hidden group bg-gradient-to-r from-rose-500 to-rose-700 text-white px-8 py-4 md:px-12 md:py-6 rounded-full font-bold text-lg md:text-2xl shadow-[0_10px_30px_rgba(244,63,94,0.4)] transition-all hover:scale-105 hover:shadow-[0_15px_40px_rgba(244,63,94,0.6)] w-full max-w-xs md:max-w-none">
+                <div class="shine-effect"></div>
+                <span class="relative z-10 flex items-center justify-center gap-2 md:gap-3">
+                    <i data-lucide="lock" class="w-5 h-5 md:w-7 md:h-7"></i> Confirm 1-Week Sync
+                </span>
+            </button>
+            <p id="lock-message" class="mt-8 md:mt-10 text-xl md:text-2xl serif-italic font-bold text-rose-600 opacity-0 transition-opacity duration-700"></p>
+        </section>
+        
+        <div class="pb-12 md:pb-16 text-center opacity-60 tech-font text-[10px] md:text-xs font-bold tracking-[0.3em] text-rose-800">
+            A.G. CODE // BUILT FOR KAASHVI // V3.2
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        function createAmbientHearts() {
+            const container = document.getElementById('ambient-bg');
+            const particleCount = window.innerWidth < 768 ? 10 : 20; // Fewer hearts on mobile
+            for(let i=0; i<particleCount; i++) {
+                setTimeout(() => {
+                    const icon = document.createElement('i');
+                    icon.setAttribute('data-lucide', 'heart');
+                    icon.className = 'ambient-heart w-12 h-12 md:w-24 md:h-24';
+                    icon.style.left = `${Math.random() * 100}vw`;
+                    icon.style.animationDelay = `${Math.random() * 15}s`;
+                    container.appendChild(icon);
+                    lucide.createIcons();
+                }, i * 400);
+            }
+        }
+        createAmbientHearts();
+
+        function startSync() {
+            const overlay = document.getElementById('cinema-overlay');
+            const mainContent = document.getElementById('main-content');
+            const bootText = document.getElementById('boot-text');
+            const audio = document.getElementById('bg-audio');
+
+            bootText.innerText = "V3.2: THE ONE-WEEK SYNC VERIFIED.";
+            bootText.classList.remove('animate-pulse');
+            
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                audio.volume = 0.5;
+                audio.play().catch(e => console.log("Audio play blocked until interaction"));
+                
+                setTimeout(() => { window.dispatchEvent(new Event('scroll')); }, 100);
+            }, 800);
+        }
+
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    if(entry.target.id === 'typewriter-trigger' || entry.target.querySelector('#typewriter-text')) {
+                        if(!window.isTypingStarted) {
+                            window.isTypingStarted = true;
+                            document.getElementById('typewriter-text').classList.add('typing-cursor');
+                            setTimeout(typeWriter, 500);
+                        }
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        const letterString = "Dekh, it's only been 7 days, but somehow it feels like I've known you forever. Tu ab har din ka pehla khayal hai, aur har raat ka akhiri. Madam ji kisine itna possessive hone ko bhi nhi bola tha ki sapno mein bhi akela na chhodo aap merko🫣. But I like it🥰🥰.<br><br>Kaashu you're the first person to love me this loudly, and I hope you'll be the last. I want you to be my forever, I want the future where our kids are shocked, ki in a generation which forgot the meaning of true love, their mum and dad somehow made it.<br><br>Kaashu I can't even begin to describe your beauty🤌🏻... Itna sundar bhi nhi bnna tha ki kitabo mein shabd kam pd jaaye, kaha tha na mene aapki khubsurti ke saamne to duniya ka sabse haseen likha nagma bhi sharam kha kr bhaag jaaye🫣.<br><br>Yaar hunga me teri nazar mein this gentleman, a perfect guy who loves you very much... and to be very honest, yes I do love a lot lot lot lot more than what I once thought possible... and what's actually unreal to me is that I'm getting all this love back too, so thank you for choosing me🫠. But Kaashu I'm not perfect, and I don't think I'll ever be, but I promise to try to do better each day, because you make me want to be the best version of myself for you🤌🏻.<br><br>We did the hardest part, to find each other, now let's do the easy thing of choosing each other everyday🤌🏻🤌🏻.";
+        
+        const typeTarget = document.getElementById('typewriter-text');
+        const signature = document.getElementById('signature');
+        let typeIndex = 0;
+        window.isTypingStarted = false;
+
+        function typeWriter() {
+            if (typeIndex < letterString.length) {
+                if(letterString.substring(typeIndex, typeIndex + 4) === '<br>') {
+                    typeTarget.innerHTML += '<br>';
+                    typeIndex += 4;
+                } else {
+                    typeTarget.innerHTML += letterString.charAt(typeIndex);
+                    typeIndex++;
+                }
+                setTimeout(typeWriter, Math.random() * 25 + 15);
+            } else {
+                typeTarget.classList.remove('typing-cursor');
+                signature.style.opacity = "1";
+            }
+        }
+
+        function executeLoveLock() {
+            const btn = document.getElementById('lock-btn');
+            const msg = document.getElementById('lock-message');
+            
+            btn.innerHTML = `<span class="relative z-10 flex items-center justify-center gap-2 md:gap-3"><i data-lucide="shield-check" class="w-5 h-5 md:w-7 md:h-7"></i> Sync Locked Forever</span>`;
+            btn.classList.remove('from-rose-500', 'to-rose-700', 'hover:scale-105', 'hover:shadow-[0_15px_40px_rgba(244,63,94,0.6)]');
+            btn.classList.add('bg-rose-900', 'cursor-default', 'shadow-none');
+            btn.querySelector('.shine-effect')?.remove();
+            btn.disabled = true;
+            lucide.createIcons();
+
+            msg.innerText = "Connection permanently secured. I love you. ❤️";
+            msg.style.opacity = "1";
+
+            const burstCount = window.innerWidth < 768 ? 30 : 50;
+            for(let i=0; i<burstCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = `calc(50vw + ${(Math.random() - 0.5) * 80}vw)`;
+                    heart.style.top = '100dvh';
+                    heart.style.fontSize = `${Math.random() * 25 + 15}px`;
+                    heart.style.transition = 'all 1.8s cubic-bezier(0.25, 1, 0.5, 1)';
+                    heart.style.zIndex = '9999';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.filter = `drop-shadow(0 0 10px rgba(244,63,94,0.5))`;
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.style.transform = `translateY(-120dvh) translateX(${(Math.random() - 0.5) * 200}px) rotate(${Math.random() * 360}deg) scale(${Math.random() + 0.5})`;
+                        heart.style.opacity = '0';
+                    }, 50);
+                    
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 35);
+            }
+        }
+    </script>
+</body>
+</html>
