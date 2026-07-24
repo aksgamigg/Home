@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus in simple terms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --panel-bg: rgba(23, 32, 51, 0.7);
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --accent-linear: #f59e0b;
+            --accent-perp: #ec4899;
+            --accent-base: #3b82f6;
+            --accent-curve: #38bdf8;
+            --accent-secant: #f43f5e;
+            --accent-tangent: #10b981;
+            --accent-purple: #a855f7;
+            --text-light: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.06) 0%, transparent 40%);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2.5rem 1rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 750px;
+        }
+
+        header h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #f59e0b 0%, #38bdf8 50%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.75rem;
+        }
+
+        header p {
+            color: var(--text-dim);
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            width: 100%;
+            max-width: 1150px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--panel-border);
+            padding-bottom: 0.75rem;
+        }
+
+        .section-number {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1150px;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 960px) {
+            .main-layout {
+                grid-template-columns: 360px 1fr;
+            }
+        }
+
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--panel-border);
+            border-radius: 20px;
+            padding: 1.75rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .controls-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            height: fit-content;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .checkbox-label {
+            display: flex !important;
+            justify-content: flex-start !important;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            user-select: none;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--panel-border);
+            transition: border-color 0.2s;
+        }
+
+        .checkbox-label:hover {
+            border-color: var(--accent-linear);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-linear);
+            cursor: pointer;
+        }
+
+        .value-badge {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--accent-linear);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        select, input[type="range"] {
+            width: 100%;
+        }
+
+        select {
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            background: #0f172a;
+            color: var(--text-light);
+            border: 1px solid var(--panel-border);
+            font-size: 0.95rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"] {
+            height: 6px;
+            border-radius: 3px;
+            background: #1e293b;
+            accent-color: var(--accent-linear);
+            cursor: pointer;
+        }
+
+        .math-dashboard {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88rem;
+        }
+
+        .dash-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dash-label {
+            color: var(--text-dim);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--panel-border);
+            margin: 0.2rem 0;
+        }
+
+        .visualizer-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .svg-wrapper {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-height: 500px;
+            background: #030712;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            position: relative;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .legend {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.25rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .explanation-grid {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .explanation-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .info-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .info-card p {
+            color: var(--text-dim);
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .math-expr {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            color: #e2e8f0;
+            font-size: 0.82rem;
+            display: inline-block;
+            margin-top: 0.25rem;
+        }
+
+        .limit-table-container {
+            max-width: 1150px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .limit-controls-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 1.25rem;
+            border-radius: 14px;
+            border: 1px solid var(--panel-border);
+        }
+
+        @media (min-width: 768px) {
+            .limit-controls-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .table-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .table-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .table-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .table-card h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88rem;
+        }
+
+        th, td {
+            padding: 0.6rem 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            color: var(--text-dim);
+            font-weight: 600;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            text-align: center;
+        }
+
+        .status-valid {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-tangent);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-invalid {
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--accent-secant);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Functions, Slopes & Calculus</h1>
+        <p>From constant slopes in linear algebra to instantaneous derivatives and formal limits.</p>
+    </header>
+
+    <!-- SECTION 1: LINEAR FUNCTIONS & TAN(THETA) -->
+    <div class="section-title">
+        <span class="section-number">PART 01</span>
+        <span>Linear Functions & Trigonometric Slope</span>
+    </div>
+
+    <div class="main-layout">
+        <div class="glass-panel controls-panel">
+            <div class="control-group">
+                <label for="linSlopeSlider">
+                    <span>Slope (m = tan θ)</span>
+                    <span class="value-badge" id="linSlopeVal">1.00</span>
+                </label>
+                <input type="range" id="linSlopeSlider" min="-3" max="3" step="0.1" value="1">
+            </div>
+
+            <div class="control-group">
+                <label for="linInterceptSlider">
+                    <span>Y-Intercept (c)</span>
+                    <span class="value-badge" id="linInterceptVal" style="color: #38bdf8; background: rgba(56, 189, 248, 0.12);">0.00</span>
+                </label>
+                <input type="range" id="linInterceptSlider" min="-2" max="2" step="0.2" value="0">
+            </div>
+
+            <div class="control-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="toggleTriangleCheck" checked>
+                    <span>Highlight Slope Triangle (Perpendicular & Base)</span>
+                </label>
+            </div>
+
+            <div class="math-dashboard">
+                <div class="dash-row">
+                    <span class="dash-label">Line Equation:</span>
+                    <span id="linEq" style="color: var(--accent-linear);">y = 1.00x + 0.00</span>
+                </div>
+                <div class="dash-row">
+                    <span class="dash-label">Base (Run / Δx):</span>
+                    <span id="linBaseVal" style="color: var(--accent-base);">1.00</span>
+                </div>
+                <div class="dash-row">
+                    <span class="dash-label">Perpendicular (Rise / Δy):</span>
+                    <span id="linPerpVal" style="color: var(--accent-perp);">1.00</span>
+                </div>
+                <div class="divider"></div>
+                <div class="dash-row">
+                    <span class="dash-label">tan(θ) = Δy / Δx:</span>
+                    <span id="linTanVal" style="color: var(--accent-linear); font-weight: 600;">1.00</span>
+                </div>
+                <div class="dash-row">
+                    <span class="dash-label">Angle θ:</span>
+                    <span id="linAngleVal" style="color: var(--accent-purple);">45.0°</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel visualizer-card">
+            <div class="svg-wrapper">
+                <svg viewBox="-3 -3 6 6" id="linSvg">
+                    <g id="linGrid" stroke="#1f293d" stroke-width="0.02"></g>
+                    <line x1="-3" y1="0" x2="3" y2="0" stroke="#475569" stroke-width="0.03" />
+                    <line x1="0" y1="-3" x2="0" y2="3" stroke="#475569" stroke-width="0.03" />
+                    
+                    <line id="linearLine" stroke="var(--accent-linear)" stroke-width="0.05" />
+                    
+                    <g id="triangleGroup">
+                        <line id="triangleBase" stroke="var(--accent-base)" stroke-width="0.05" />
+                        <line id="trianglePerp" stroke="var(--accent-perp)" stroke-width="0.05" />
+                        <line id="triangleHyp" stroke="var(--text-light)" stroke-width="0.03" stroke-dasharray="0.06, 0.06" />
+                    </g>
+                </svg>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: var(--accent-linear);"></div>
+                    <span>Linear Function f(x) = mx + c</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: var(--accent-base);"></div>
+                    <span>Base (Δx)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: var(--accent-perp);"></div>
+                    <span>Perpendicular (Δy)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="explanation-grid">
+            <div class="info-card">
+                <h3 style="color: var(--accent-base);">1. The Base (Run)</h3>
+                <p>The horizontal change <strong>Δx</strong> represents how far we step forward along the horizontal axis.</p>
+                <div class="math-expr">Base = Δx = x₂ - x₁</div>
+            </div>
+
+            <div class="info-card">
+                <h3 style="color: var(--accent-perp);">2. The Perpendicular (Rise)</h3>
+                <p>The vertical change <strong>Δy</strong> represents how far the function climbs or falls over that distance.</p>
+                <div class="math-expr">Perpendicular = Δy = y₂ - y₁</div>
+            </div>
+
+            <div class="info-card">
+                <h3 style="color: var(--accent-linear);">3. Why Slope = tan(θ)</h3>
+                <p>In trigonometry, <strong>tan(θ) = Opposite / Adjacent</strong>. Thus, <strong>tan(θ) = Δy / Δx</strong>, proving the slope of a line is literally the tangent of its inclination angle.</p>
+                <div class="math-expr">Slope (m) = tan(θ) = Δy / Δx</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: CALCULUS, LIMITS & DERIVATIVES -->
+    <div class="section-title">
+        <span class="section-number">PART 02</span>
+        <span>Curved Functions & Instantaneous Derivatives</span>
+    </div>
+
+    <div class="main-layout">
+        <div class="glass-panel controls-panel">
+            <div class="control-group">
+                <label for="functionSelect">Non-Linear Scenario</label>
+                <select id="functionSelect">
+                    <option value="parabola">f(x) = x² (Parabola)</option>
+                    <option value="cubic">f(x) = x³ - 2x (Cubic Curve)</option>
+                    <option value="sin">f(x) = sin(x) (Wave Motion)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="xSlider">
+                    <span>Target Point (x)</span>
+                    <span class="value-badge" id="xVal" style="color: var(--accent-curve); background: rgba(56, 189, 248, 0.12);">1.00</span>
+                </label>
+                <input type="range" id="xSlider" min="-2" max="2" step="0.05" value="1">
+            </div>
+
+            <div class="control-group">
+                <label for="hSlider">
+                    <span>Interval Step (h)</span>
+                    <span class="value-badge" id="hVal" style="color: var(--accent-secant); background: rgba(244, 63, 94, 0.12);">1.200</span>
+                </label>
+                <input type="range" id="hSlider" min="0.001" max="2" step="0.01" value="1.2">
+            </div>
+
+            <div class="math-dashboard">
+                <div class="dash-row">
+                    <span class="dash-label">Fixed Point P:</span>
+                    <span id="pCoord" style="color: var(--accent-curve);">(1.00, 1.00)</span>
+                </div>
+                <div class="dash-row">
+                    <span class="dash-label">Moving Point Q:</span>
+                    <span id="qCoord" style="color: var(--accent-secant);">(2.20, 4.84)</span>
+                </div>
+                <div class="divider"></div>
+                <div class="dash-row">
+                    <span class="dash-label">Secant Slope (Δy/Δx):</span>
+                    <span id="secantSlope" style="color: var(--accent-secant); font-weight: 600;">3.200</span>
+                </div>
+                <div class="dash-row">
+                    <span class="dash-label">True Derivative f'(x):</span>
+                    <span id="tangentSlope" style="color: var(--accent-tangent); font-weight: 600;">2.000</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel visualizer-card">
+            <div class="svg-wrapper">
+                <svg viewBox="-3 -3 6 6" id="calcSvg">
+                    <g id="calcGrid" stroke="#1f293d" stroke-width="0.02"></g>
+                    <line x1="-3" y1="0" x2="3" y2="0" stroke="#475569" stroke-width="0.03" />
+                    <line x1="0" y1="-3" x2="0" y2="3" stroke="#475569" stroke-width="0.03" />
+                    
+                    <path id="curve" fill="none" stroke="var(--accent-curve)" stroke-width="0.05" />
+                    <line id="secantLine" stroke="var(--accent-secant)" stroke-width="0.035" stroke-dasharray="0.08, 0.08" />
+                    <line id="tangentLine" stroke="var(--accent-tangent)" stroke-width="0.04" />
+                    
+                    <circle id="pointP" r="0.09" fill="var(--accent-curve)" stroke="#fff" stroke-width="0.02" />
+                    <circle id="pointQ" r="0.09" fill="var(--accent-secant)" stroke="#fff" stroke-width="0.02" />
+                </svg>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: var(--accent-curve);"></div>
+                    <span>Function Curve f(x)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: var(--accent-secant);"></div>
+                    <span>Secant Line (Average Rate)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: var(--accent-tangent);"></div>
+                    <span>Tangent Line (Instantaneous Rate)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="explanation-grid">
+            <div class="info-card">
+                <h3 style="color: var(--accent-secant);">1. Secant Line</h3>
+                <p>Connects points P and Q on a curve. Its slope is equivalent to the linear slope: <strong>Δy / Δx</strong> over interval <strong>h</strong>.</p>
+                <div class="math-expr">Average Rate = [f(x+h) - f(x)] / h</div>
+            </div>
+
+            <div class="info-card">
+                <h3 style="color: var(--accent-curve);">2. The Limit (h → 0)</h3>
+                <p>As distance step <strong>h shrinks to 0</strong>, the base of the secant triangle shrinks to zero, bringing point Q directly onto point P.</p>
+                <div class="math-expr">lim (h → 0) [Δy / Δx]</div>
+            </div>
+
+            <div class="info-card">
+                <h3 style="color: var(--accent-tangent);">3. Tangent / Derivative</h3>
+                <p>When interval <strong>h becomes infinitesimal</strong>, the secant slope turns into the tangent slope: the exact instantaneous rate of change.</p>
+                <div class="math-expr">f'(x) = d/dx [f(x)]</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: NUMERICAL DEMONSTRATION OF LIMITS -->
+    <div class="section-title">
+        <span class="section-number">PART 03</span>
+        <span>Interactive Limit Expression Explorer</span>
+    </div>
+
+    <div class="limit-table-container glass-panel">
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <h2 style="font-size: 1.4rem; font-weight: 700;">How Limits Work Numerically</h2>
+            <p style="color: var(--text-dim); font-size: 0.95rem; line-height: 1.6;">
+                A limit asks: <em>"What output value is <strong>f(x)</strong> approaching as <strong>x</strong> gets infinitely close to a target value <strong>a</strong>?"</em>
+                Select an expression below to see how evaluating inputs from the left and right reveals the limit value.
+            </p>
+        </div>
+
+        <div class="limit-controls-grid">
+            <div class="control-group">
+                <label for="limitExprSelect">Select Limit Expression:</label>
+                <select id="limitExprSelect">
+                    <option value="poly">lim (x → a) [x² + 1] (Continuous Polynomial)</option>
+                    <option value="hole">lim (x → 3) [(x² - 9) / (x - 3)] (0/0 Removable Discontinuity)</option>
+                    <option value="sinc">lim (x → 0) [sin(x) / x] (Trigonometric Limit)</option>
+                    <option value="jump">lim (x → 0) [x / |x|] (Jump Discontinuity - Limit Fails!)</option>
+                </select>
+            </div>
+
+            <div class="control-group" id="targetControlGroup">
+                <label for="targetASlider">
+                    <span>Target Point (a)</span>
+                    <span class="value-badge" id="targetAVal" style="color: var(--accent-purple); background: rgba(168, 85, 247, 0.12);">2.00</span>
+                </label>
+                <input type="range" id="targetASlider" min="-3" max="3" step="0.5" value="2">
+            </div>
+        </div>
+
+        <div class="table-grid">
+            <div class="table-card">
+                <h4 style="color: var(--accent-curve);">
+                    <span>Left-Hand Limit (LHL)</span>
+                    <span style="font-size: 0.82rem; font-family: 'JetBrains Mono';">x → a⁻</span>
+                </h4>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Approaching target point from values smaller than <strong>a</strong>.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Input (x)</th>
+                            <th>Output f(x)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lhlTbody"></tbody>
+                </table>
+            </div>
+
+            <div class="table-card">
+                <h4 style="color: var(--accent-secant);">
+                    <span>Right-Hand Limit (RHL)</span>
+                    <span style="font-size: 0.82rem; font-family: 'JetBrains Mono';">x → a⁺</span>
+                </h4>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Approaching target point from values larger than <strong>a</strong>.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Input (x)</th>
+                            <th>Output f(x)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rhlTbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="background: rgba(15, 23, 42, 0.9); border: 1px solid var(--panel-border); padding: 1.25rem; border-radius: 12px; display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h3 style="font-size: 1.1rem; font-weight: 700;" id="limitExprTitle">lim (x → a) f(x)</h3>
+                    <p style="color: var(--text-dim); font-size: 0.9rem; margin-top: 0.25rem;">For a limit to exist, LHL must equal RHL.</p>
+                </div>
+                <div class="status-badge status-valid" id="limitStatusBadge">
+                    LHL = RHL = 5.0000 (Limit Exists!)
+                </div>
+            </div>
+            <div class="math-expr" style="align-self: flex-start; background: rgba(0,0,0,0.5);" id="limitMathExpr">
+                lim (x → a⁻) f(x) = lim (x → a⁺) f(x) = L
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function drawGrid(gridElem) {
+            for (let i = -3; i <= 3; i += 0.5) {
+                if (i === 0) continue;
+                const hLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                hLine.setAttribute('x1', -3); hLine.setAttribute('y1', i);
+                hLine.setAttribute('x2', 3); hLine.setAttribute('y2', i);
+                gridElem.appendChild(hLine);
+
+                const vLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                vLine.setAttribute('x1', i); vLine.setAttribute('y1', -3);
+                vLine.setAttribute('x2', i); vLine.setAttribute('y2', 3); // Fixed y2 endpoint!
+                gridElem.appendChild(vLine);
+            }
+        }
+        drawGrid(document.getElementById('linGrid'));
+        drawGrid(document.getElementById('calcGrid'));
+
+        // PART 1: LINEAR VISUALIZER
+        const linSlopeSlider = document.getElementById('linSlopeSlider');
+        const linInterceptSlider = document.getElementById('linInterceptSlider');
+        const toggleTriangleCheck = document.getElementById('toggleTriangleCheck');
+
+        const linSlopeVal = document.getElementById('linSlopeVal');
+        const linInterceptVal = document.getElementById('linInterceptVal');
+        const linEq = document.getElementById('linEq');
+        const linBaseVal = document.getElementById('linBaseVal');
+        const linPerpVal = document.getElementById('linPerpVal');
+        const linTanVal = document.getElementById('linTanVal');
+        const linAngleVal = document.getElementById('linAngleVal');
+
+        const linearLine = document.getElementById('linearLine');
+        const triangleGroup = document.getElementById('triangleGroup');
+        const triangleBase = document.getElementById('triangleBase');
+        const trianglePerp = document.getElementById('trianglePerp');
+        const triangleHyp = document.getElementById('triangleHyp');
+
+        function updateLinearPlot() {
+            const m = parseFloat(linSlopeSlider.value);
+            const c = parseFloat(linInterceptSlider.value);
+            const showTriangle = toggleTriangleCheck.checked;
+
+            linSlopeVal.textContent = m.toFixed(2);
+            linInterceptVal.textContent = c.toFixed(2);
+            linEq.textContent = `y = ${m.toFixed(2)}x ${c >= 0 ? '+' : '-'} ${Math.abs(c).toFixed(2)}`;
+
+            const lx1 = -3, ly1 = m * lx1 + c;
+            const lx2 = 3, ly2 = m * lx2 + c;
+            linearLine.setAttribute('x1', lx1);
+            linearLine.setAttribute('y1', -ly1);
+            linearLine.setAttribute('x2', lx2);
+            linearLine.setAttribute('y2', -ly2);
+
+            const x1 = 0, y1 = c, deltaX = 1.0, deltaY = m * deltaX;
+            const x2 = x1 + deltaX, y2 = y1 + deltaY;
+
+            linBaseVal.textContent = deltaX.toFixed(2);
+            linPerpVal.textContent = deltaY.toFixed(2);
+            linTanVal.textContent = m.toFixed(2);
+            
+            const angleRad = Math.atan(m);
+            const angleDeg = angleRad * (180 / Math.PI);
+            linAngleVal.textContent = `${angleDeg.toFixed(1)}°`;
+
+            if (showTriangle) {
+                triangleGroup.style.display = 'block';
+                triangleBase.setAttribute('x1', x1); triangleBase.setAttribute('y1', -y1);
+                triangleBase.setAttribute('x2', x2); triangleBase.setAttribute('y2', -y1);
+
+                trianglePerp.setAttribute('x1', x2); trianglePerp.setAttribute('y1', -y1);
+                trianglePerp.setAttribute('x2', x2); trianglePerp.setAttribute('y2', -y2);
+
+                triangleHyp.setAttribute('x1', x1); triangleHyp.setAttribute('y1', -y1);
+                triangleHyp.setAttribute('x2', x2); triangleHyp.setAttribute('y2', -y2);
+            } else {
+                triangleGroup.style.display = 'none';
+            }
+        }
+
+        linSlopeSlider.addEventListener('input', updateLinearPlot);
+        linInterceptSlider.addEventListener('input', updateLinearPlot);
+        toggleTriangleCheck.addEventListener('change', updateLinearPlot);
+        updateLinearPlot();
+
+        // PART 2: CALCULUS VISUALIZER
+        const functions = {
+            parabola: { f: x => x * x, df: x => 2 * x },
+            cubic: { f: x => x * x * x - 2 * x, df: x => 3 * x * x - 2 },
+            sin: { f: x => Math.sin(x), df: x => Math.cos(x) }
+        };
+
+        const funcSelect = document.getElementById('functionSelect');
+        const xSlider = document.getElementById('xSlider');
+        const hSlider = document.getElementById('hSlider');
+        const xVal = document.getElementById('xVal');
+        const hVal = document.getElementById('hVal');
+        const pCoord = document.getElementById('pCoord');
+        const qCoord = document.getElementById('qCoord');
+        const secantSlope = document.getElementById('secantSlope');
+        const tangentSlope = document.getElementById('tangentSlope');
+
+        const curve = document.getElementById('curve');
+        const secantLine = document.getElementById('secantLine');
+        const tangentLine = document.getElementById('tangentLine');
+        const pointP = document.getElementById('pointP');
+        const pointQ = document.getElementById('pointQ');
+
+        function updateCalculusPlot() {
+            const currentFuncKey = funcSelect.value;
+            const { f, df } = functions[currentFuncKey];
+
+            const x = parseFloat(xSlider.value);
+            const h = parseFloat(hSlider.value);
+
+            xVal.textContent = x.toFixed(2);
+            hVal.textContent = h.toFixed(3);
+
+            const py = f(x);
+            const qx = x + h;
+            const qy = f(qx);
+
+            pCoord.textContent = `(${x.toFixed(2)}, ${py.toFixed(2)})`;
+            qCoord.textContent = `(${qx.toFixed(2)}, ${qy.toFixed(2)})`;
+
+            let pathD = "";
+            for (let px = -3; px <= 3; px += 0.02) {
+                const pyVal = -f(px);
+                pathD += (px === -3 ? `M ${px} ${pyVal}` : ` L ${px} ${pyVal}`);
+            }
+            curve.setAttribute('d', pathD);
+
+            pointP.setAttribute('cx', x);
+            pointP.setAttribute('cy', -py);
+            pointQ.setAttribute('cx', qx);
+            pointQ.setAttribute('cy', -qy);
+
+            const mSecant = (qy - py) / h;
+            const mTangent = df(x);
+
+            secantSlope.textContent = mSecant.toFixed(3);
+            tangentSlope.textContent = mTangent.toFixed(3);
+
+            function setLineEndpoints(lineElem, slope, pointX, pointY) {
+                const x1 = -4, y1 = pointY + slope * (x1 - pointX);
+                const x2 = 4, y2 = pointY + slope * (x2 - pointX);
+                lineElem.setAttribute('x1', x1);
+                lineElem.setAttribute('y1', -y1);
+                lineElem.setAttribute('x2', x2);
+                lineElem.setAttribute('y2', -y2);
+            }
+
+            setLineEndpoints(secantLine, mSecant, x, py);
+            setLineEndpoints(tangentLine, mTangent, x, py);
+        }
+
+        xSlider.addEventListener('input', updateCalculusPlot);
+        hSlider.addEventListener('input', updateCalculusPlot);
+        funcSelect.addEventListener('change', updateCalculusPlot);
+        updateCalculusPlot();
+
+        // PART 3: INTERACTIVE LIMIT EXPRESSION EXPLORER
+        const limitExprSelect = document.getElementById('limitExprSelect');
+        const targetASlider = document.getElementById('targetASlider');
+        const targetAVal = document.getElementById('targetAVal');
+        const targetControlGroup = document.getElementById('targetControlGroup');
+        const lhlTbody = document.getElementById('lhlTbody');
+        const rhlTbody = document.getElementById('rhlTbody');
+        const limitExprTitle = document.getElementById('limitExprTitle');
+        const limitStatusBadge = document.getElementById('limitStatusBadge');
+        const limitMathExpr = document.getElementById('limitMathExpr');
+
+        const limitExpressions = {
+            poly: {
+                title: "Polynomial: f(x) = x² + 1",
+                getFn: () => (x => x * x + 1),
+                fixedA: null,
+                formatExpr: (a) => `lim (x → ${a}) [x² + 1]`
+            },
+            hole: {
+                title: "Removable Hole: f(x) = (x² - 9) / (x - 3)",
+                getFn: () => (x => (x * x - 9) / (x - 3)),
+                fixedA: 3,
+                formatExpr: () => `lim (x → 3) [(x² - 9) / (x - 3)]`
+            },
+            sinc: {
+                title: "Trigonometric: f(x) = sin(x) / x",
+                getFn: () => (x => Math.sin(x) / x),
+                fixedA: 0,
+                formatExpr: () => `lim (x → 0) [sin(x) / x]`
+            },
+            jump: {
+                title: "Jump Discontinuity: f(x) = x / |x|",
+                getFn: () => (x => x / Math.abs(x)),
+                fixedA: 0,
+                formatExpr: () => `lim (x → 0) [x / |x|]`
+            }
+        };
+
+        function updateLimitTable() {
+            const selectedKey = limitExprSelect.value;
+            const exprConfig = limitExpressions[selectedKey];
+
+            let targetA;
+            if (exprConfig.fixedA !== null) {
+                targetA = exprConfig.fixedA;
+                targetControlGroup.style.opacity = '0.4';
+                targetControlGroup.style.pointerEvents = 'none';
+            } else {
+                targetA = Math.round(parseFloat(targetASlider.value) * 100) / 100;
+                targetControlGroup.style.opacity = '1';
+                targetControlGroup.style.pointerEvents = 'auto';
+            }
+
+            targetAVal.textContent = targetA.toFixed(2);
+            const fn = exprConfig.getFn();
+            limitExprTitle.textContent = exprConfig.formatExpr(targetA.toFixed(1));
+
+            const offsets = [0.1, 0.01, 0.001, 0.0001];
+
+            // Render LHL Table
+            lhlTbody.innerHTML = '';
+            let lastLhl = 0;
+            offsets.forEach(offset => {
+                const xValLeft = targetA - offset;
+                const yValLeft = fn(xValLeft);
+                lastLhl = yValLeft;
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${xValLeft.toFixed(4)}</td><td>${yValLeft.toFixed(5)}</td>`;
+                lhlTbody.appendChild(row);
+            });
+
+            // Render RHL Table
+            rhlTbody.innerHTML = '';
+            let lastRhl = 0;
+            offsets.forEach(offset => {
+                const xValRight = targetA + offset;
+                const yValRight = fn(xValRight);
+                lastRhl = yValRight;
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${xValRight.toFixed(4)}</td><td>${yValRight.toFixed(5)}</td>`;
+                rhlTbody.appendChild(row);
+            });
+
+            // Evaluate true limit value
+            let trueVal = fn(targetA);
+            if (isNaN(trueVal)) {
+                if (selectedKey === 'hole') trueVal = 6;
+                if (selectedKey === 'sinc') trueVal = 1;
+            }
+
+            // Convergence check
+            const isLhlClose = Math.abs(lastLhl - trueVal) < 0.05;
+            const isRhlClose = Math.abs(lastRhl - trueVal) < 0.05;
+            const isLimitEqual = isLhlClose && isRhlClose && !isNaN(trueVal);
+
+            if (isLimitEqual) {
+                limitStatusBadge.className = 'status-badge status-valid';
+                limitStatusBadge.textContent = `LHL (${lastLhl.toFixed(3)}) = RHL (${lastRhl.toFixed(3)}) → Limit Exists = ${trueVal.toFixed(3)}`;
+                limitMathExpr.textContent = `lim (x → ${targetA.toFixed(1)}) f(x) = ${trueVal.toFixed(3)}`;
+            } else {
+                limitStatusBadge.className = 'status-badge status-invalid';
+                limitStatusBadge.textContent = `LHL (${lastLhl.toFixed(2)}) ≠ RHL (${lastRhl.toFixed(2)}) → Limit Does NOT Exist!`;
+                limitMathExpr.textContent = `LHL ≠ RHL ⟹ Limit Does Not Exist (DNE)`;
+            }
+        }
+
+        limitExprSelect.addEventListener('change', updateLimitTable);
+        targetASlider.addEventListener('input', updateLimitTable);
+        updateLimitTable();
+    </script>
+</body>
+</html>
