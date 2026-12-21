@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaashi's Official Yes Day Coupon 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Romantic Serif, Script & Clean Rounded Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: {
+                            50: '#FFF0F3',
+                            100: '#FFE5EC',
+                            200: '#FFD6E0',
+                            300: '#FFB3C6',
+                        },
+                        cream: '#FFFDF9',
+                        roseberry: {
+                            600: '#C9184A',
+                            700: '#A4133C',
+                            900: '#800F2F',
+                        },
+                        gold: {
+                            400: '#F2C94C',
+                            500: '#E6B800',
+                            600: '#C99F00',
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Dancing Script"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Quicksand"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Soft romantic animated gradient background */
+        body {
+            background: linear-gradient(135deg, #FFF0F3 0%, #FFFDF9 45%, #FFD6E0 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 14s ease infinite;
+            font-family: 'Quicksand', sans-serif;
+            color: #800F2F;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism love ticket card */
+        .ticket-card {
+            background: rgba(255, 253, 249, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow:
+                0 20px 45px -12px rgba(201, 24, 74, 0.16),
+                0 4px 12px rgba(230, 184, 0, 0.12),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+            position: relative;
+        }
+
+        /* Ticket side notches for realistic coupon feel */
+        .ticket-divider {
+            position: relative;
+            border-top: 2px dashed rgba(201, 24, 74, 0.25);
+        }
+        .ticket-divider::before,
+        .ticket-divider::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background: #FFE5EC;
+            box-shadow: inset 0 2px 4px rgba(128, 15, 47, 0.08);
+        }
+        .ticket-divider::before {
+            left: -34px;
+        }
+        .ticket-divider::after {
+            right: -34px;
+        }
+
+        /* Pulsing romantic glow for the main CTA button */
+        @keyframes softPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 25px -5px rgba(201, 24, 74, 0.45), 0 0 0 0 rgba(201, 24, 74, 0.4);
+            }
+            50% {
+                transform: scale(1.025);
+                box-shadow: 0 14px 30px -5px rgba(201, 24, 74, 0.55), 0 0 0 10px rgba(201, 24, 74, 0);
+            }
+        }
+        .btn-pulse {
+            animation: softPulse 2.4s ease-in-out infinite;
+        }
+        .btn-pulse:active {
+            animation: none;
+            transform: scale(0.97);
+        }
+
+        /* Floating background hearts and sparkles */
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(var(--drift, 25px)) rotate(35deg) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        /* Official REDEEMED rubber stamp effect */
+        @keyframes stampSlam {
+            0% {
+                transform: scale(2.8) rotate(-18deg);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(0.92) rotate(-11deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(-12deg);
+                opacity: 0.95;
+            }
+        }
+        .stamp-badge {
+            animation: stampSlam 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            border: 3px solid #C9184A;
+            box-shadow: inset 0 0 0 2px rgba(201, 24, 74, 0.25);
+        }
+
+        /* Confetti canvas overlay */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Smooth screen transitions */
+        .fade-slide-in {
+            animation: fadeSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Subtle shimmer on gold text/borders */
+        .gold-shimmer {
+            background: linear-gradient(90deg, #C99F00, #F2C94C, #E6B800, #C99F00);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blush-200 selection:text-roseberry-900">
+
+    <!-- Floating Ambient Pastel Hearts & Sparkles Layer -->
+    <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+
+    <!-- Full-Screen Celebration Confetti Canvas -->
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <!-- Main Mobile-First Container -->
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-8 sm:py-12">
+
+        <!-- ========================================= -->
+        <!-- SCREEN 1: LANDING / COUPON REDEMPTION     -->
+        <!-- ========================================= -->
+        <section id="landingScreen" class="w-full max-w-md fade-slide-in">
+
+            <!-- Cute Header Badge -->
+            <div class="flex justify-center mb-4">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-gold-400/50 shadow-sm text-xs font-bold tracking-wider uppercase text-roseberry-600">
+                    <span class="text-gold-500">✦</span>
+                    Official Love Pass • Never Expires
+                    <span class="text-gold-500">✦</span>
+                </span>
+            </div>
+
+            <!-- Main Headline & Subtitle -->
+            <header class="text-center mb-6 px-2">
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold text-roseberry-900 leading-tight mb-2">
+                    For My Dearest <span class="font-script text-4xl sm:text-5xl text-roseberry-600 font-bold">Kaashi</span> 💕
+                </h1>
+                <p class="text-sm sm:text-base text-roseberry-900/80 font-medium leading-relaxed">
+                    You scanned the magic QR! Today, Akshaj belongs to your every whim.
+                </p>
+            </header>
+
+            <!-- Interactive Keepsake Ticket Card -->
+            <div class="ticket-card rounded-3xl p-6 sm:p-7 overflow-hidden border border-gold-400/40">
+
+                <!-- Subtle Corner Gold Flourishes -->
+                <div class="flex items-center justify-between text-xs font-semibold tracking-widest uppercase text-gold-600 mb-3">
+                    <span>No. LOVE-001</span>
+                    <span class="flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-roseberry-600 animate-ping"></span>
+                        Ready to Use
+                    </span>
+                </div>
+
+                <!-- Inner Ticket Title Box -->
+                <div class="bg-gradient-to-br from-blush-50 to-blush-100/70 rounded-2xl border border-blush-200 p-5 text-center mb-5 relative">
+                    <div class="text-xs font-bold uppercase tracking-[0.2em] text-roseberry-600/80 mb-1">
+                        Admit One Pretty Girl
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-roseberry-900 tracking-tight">
+                        1× OFFICIAL<br>
+                        <span class="gold-shimmer">YES DAY</span>
+                    </h2>
+                    <div class="mt-3 pt-3 border-t border-roseberry-600/15 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-roseberry-900/85">
+                        <span>Issued by:</span>
+                        <span class="font-script text-lg text-roseberry-600">Akshaj</span>
+                        <span class="text-xs text-roseberry-900/60">(Your Personal Yes-Man)</span>
+                    </div>
+                </div>
+
+                <!-- Expandable Adorable Rules & Fine Print -->
+                <div class="mb-5">
+                    <button
+                        id="toggleRulesBtn"
+                        type="button"
+                        aria-expanded="false"
+                        class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-blush-50/80 hover:bg-blush-100/80 border border-blush-200/80 text-sm font-semibold text-roseberry-900 transition-colors cursor-pointer"
+                    >
+                        <span class="flex items-center gap-2">
+                            <span>📜</span> Adorable Rules & Fine Print
+                        </span>
+                        <span id="rulesChevron" class="text-roseberry-600 transition-transform duration-300 text-xs">▼</span>
+                    </button>
+
+                    <div id="rulesPanel" class="hidden mt-3 px-4 py-3 rounded-xl bg-white/70 border border-blush-200/60 text-xs sm:text-sm text-roseberry-900/85 space-y-2.5">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-base leading-none mt-0.5">🤗</span>
+                            <span><strong>Unlimited hugs & forehead kisses</strong> available on demand (mandatory, actually).</span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-base leading-none mt-0.5">☕</span>
+                            <span>All <strong>food, coffee & dessert cravings</strong> must be fulfilled promptly with zero hesitation.</span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-base leading-none mt-0.5">🙊</span>
+                            <span><strong>No complaining allowed</strong> from Akshu. Only big smiles and enthusiastic "Yes, ma'am!"s.</span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-base leading-none mt-0.5">♾️</span>
+                            <span><strong>Zero expiration date.</strong> Valid whenever Kaashi decides she deserves extra spoiling.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashed Ticket Perforation Divider -->
+                <div class="ticket-divider my-6"></div>
+
+                <!-- Main Confirmation Question -->
+                <div class="text-center mb-5">
+                    <p class="font-serif italic text-base sm:text-lg text-roseberry-900 font-semibold">
+                        Are you ready to redeem your Yes Day?
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col gap-3">
+                    <button
+                        id="redeemBtn"
+                        type="button"
+                        class="btn-pulse w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-roseberry-600 to-roseberry-700 hover:from-roseberry-700 hover:to-roseberry-900 text-white font-bold text-base sm:text-lg tracking-wide shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2"
+                    >
+                        Yes! Redeem My Coupon 💖
+                    </button>
+
+                    <button
+                        id="saveLaterBtn"
+                        type="button"
+                        class="w-full py-3 px-6 rounded-2xl bg-blush-50 hover:bg-blush-100 border border-blush-300/70 text-roseberry-900 font-semibold text-sm transition-all cursor-pointer active:scale-95"
+                    >
+                        Not Yet, Save It 🙈
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tiny Footer Signature -->
+            <p class="text-center text-xs text-roseberry-900/50 mt-5 font-medium">
+                Crafted with way too much love by Akshu 💌
+            </p>
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- SCREEN 2: REDEEMED / CELEBRATION SCREEN   -->
+        <!-- ========================================= -->
+        <section id="redeemedScreen" class="hidden w-full max-w-md fade-slide-in">
+
+            <!-- Celebration Header -->
+            <header class="text-center mb-5 px-2">
+                <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-roseberry-600 text-white text-xs font-bold tracking-wider uppercase shadow-sm mb-3">
+                    🎉 Yay! It's Official!
+                </span>
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold text-roseberry-900 leading-tight">
+                    Happy <span class="font-script text-4xl sm:text-5xl text-roseberry-600">Yes Day</span>, Kaashi!
+                </h1>
+            </header>
+
+            <!-- Official Digital Receipt Card -->
+            <div class="ticket-card rounded-3xl p-6 sm:p-7 border border-gold-400/50 mb-5 relative overflow-hidden">
+
+                <!-- Official Rubber Stamp Overlay -->
+                <div class="absolute top-4 right-4 z-10 pointer-events-none">
+                    <div class="stamp-badge px-3 py-1 rounded-lg bg-white/80 text-roseberry-600 font-black tracking-widest text-xs sm:text-sm uppercase">
+                        REDEEMED ✓
+                    </div>
+                </div>
+
+                <!-- Receipt Details -->
+                <div class="mb-5 pr-20">
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-gold-600 mb-1">
+                        Official Confirmation
+                    </p>
+                    <p class="font-mono text-xs sm:text-sm font-bold text-roseberry-900 bg-blush-50 inline-block px-2.5 py-1 rounded-lg border border-blush-200">
+                        LOVE-AKSHU-KAASHI-001
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 text-xs bg-blush-50/70 rounded-2xl p-3.5 border border-blush-200/70 mb-5">
+                    <div>
+                        <span class="block text-roseberry-900/55 font-semibold uppercase text-[10px]">Redeemed By</span>
+                        <span class="font-bold text-roseberry-900 text-sm">Kaashvi 💖</span>
+                    </div>
+                    <div>
+                        <span class="block text-roseberry-900/55 font-semibold uppercase text-[10px]">Date & Time</span>
+                        <span id="redeemTimestamp" class="font-bold text-roseberry-900 text-xs sm:text-sm leading-tight">--</span>
+                    </div>
+                </div>
+
+                <!-- Sweet Love Note from Akshaj -->
+                <div class="bg-white/80 rounded-2xl p-4 border-l-4 border-roseberry-600 shadow-sm mb-6">
+                    <p class="font-script text-xl text-roseberry-600 mb-1">My Dearest Kaashi,</p>
+                    <p class="text-xs sm:text-sm text-roseberry-900/85 leading-relaxed font-medium">
+                        Consider this your official pass to boss me around all day! Whatever makes your heart smile, your tummy happy, or your eyes sparkle—I’m all yours. Thank you for being the sweetest part of my life. Let’s make today unforgettable!
+                    </p>
+                    <p class="text-right font-script text-lg text-roseberry-600 mt-2">
+                        — Forever yours, Akshu 💕
+                    </p>
+                </div>
+
+                <!-- Dashed Ticket Divider -->
+                <div class="ticket-divider my-6"></div>
+
+                <!-- Interactive "Your First Command" Builder -->
+                <div>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-roseberry-900 mb-1 text-center">
+                        What’s Your First Command? ✨
+                    </h2>
+                    <p class="text-xs text-roseberry-900/65 text-center mb-4">
+                        Tap a cute pick below, or write your own decree!
+                    </p>
+
+                    <!-- Quick-Select Chips -->
+                    <div id="commandChips" class="flex flex-wrap gap-2 justify-center mb-4">
+                        <button type="button" data-command="Coffee & Dessert Date ☕" class="command-chip px-3 py-1.5 rounded-full text-xs font-bold bg-blush-50 border border-blush-300 text-roseberry-900 hover:bg-roseberry-600 hover:text-white hover:border-roseberry-600 transition-all cursor-pointer active:scale-95">
+                            Coffee & Dessert Date ☕
+                        </button>
+                        <button type="button" data-command="Movie Night My Pick 🎬" class="command-chip px-3 py-1.5 rounded-full text-xs font-bold bg-blush-50 border border-blush-300 text-roseberry-900 hover:bg-roseberry-600 hover:text-white hover:border-roseberry-600 transition-all cursor-pointer active:scale-95">
+                            Movie Night My Pick 🎬
+                        </button>
+                        <button type="button" data-command="Long Drive + Music 🚗" class="command-chip px-3 py-1.5 rounded-full text-xs font-bold bg-blush-50 border border-blush-300 text-roseberry-900 hover:bg-roseberry-600 hover:text-white hover:border-roseberry-600 transition-all cursor-pointer active:scale-95">
+                            Long Drive + Music 🚗
+                        </button>
+                        <button type="button" data-command="All-Day Cuddles 🧸" class="command-chip px-3 py-1.5 rounded-full text-xs font-bold bg-blush-50 border border-blush-300 text-roseberry-900 hover:bg-roseberry-600 hover:text-white hover:border-roseberry-600 transition-all cursor-pointer active:scale-95">
+                            All-Day Cuddles 🧸
+                        </button>
+                        <button type="button" data-command="Surprise Food Order 🍕" class="command-chip px-3 py-1.5 rounded-full text-xs font-bold bg-blush-50 border border-blush-300 text-roseberry-900 hover:bg-roseberry-600 hover:text-white hover:border-roseberry-600 transition-all cursor-pointer active:scale-95">
+                            Surprise Food Order 🍕
+                        </button>
+                    </div>
+
+                    <!-- Custom Command Textbox -->
+                    <textarea
+                        id="customCommandInput"
+                        rows="3"
+                        placeholder="Type your exact order or sweet whim here, madam... (e.g., bring me iced coffee & momos!)"
+                        class="w-full p-3.5 rounded-2xl bg-white border border-blush-300 focus:border-roseberry-600 focus:ring-2 focus:ring-roseberry-600/20 outline-none text-sm text-roseberry-900 placeholder:text-roseberry-900/40 resize-none mb-4 transition-all"
+                    ></textarea>
+
+                    <!-- Send Order Button -->
+                    <button
+                        id="sendOrderBtn"
+                        type="button"
+                        class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-roseberry-600 to-roseberry-700 hover:from-roseberry-700 hover:to-roseberry-900 text-white font-bold text-base shadow-lg transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-2"
+                    >
+                        Send My Order to Akshu 💌
+                    </button>
+
+                    <!-- Revealed Share Options (Copy + WhatsApp) -->
+                    <div id="shareActionsPanel" class="hidden mt-4 p-4 rounded-2xl bg-blush-50 border border-gold-400/50 space-y-2.5 fade-slide-in">
+                        <p class="text-xs font-bold text-center text-roseberry-900 mb-2">
+                            Ready to summon your personal Yes-Man? 💖
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button
+                                id="copyMessageBtn"
+                                type="button"
+                                class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-blush-100 border border-blush-300 text-roseberry-900 font-bold text-xs sm:text-sm transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-1.5"
+                            >
+                                📋 Copy Message
+                            </button>
+                            <a
+                                id="whatsappShareLink"
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white font-bold text-xs sm:text-sm transition-all active:scale-95 flex items-center justify-center gap-1.5 shadow-sm"
+                            >
+                                💬 Send via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtle Reset Link for Testing/Previewing Again -->
+            <div class="text-center">
+                <button
+                    id="resetCouponBtn"
+                    type="button"
+                    class="text-xs font-semibold text-roseberry-900/50 hover:text-roseberry-600 underline underline-offset-4 transition-colors cursor-pointer"
+                >
+                    Reset / Preview Again
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================= -->
+    <!-- SWEET "NOT YET" MODAL POPUP               -->
+    <!-- ========================================= -->
+    <div id="saveModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-roseberry-900/30 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl border border-gold-400/50 fade-slide-in">
+            <div class="text-4xl mb-3">💌</div>
+            <h3 class="font-serif text-xl font-bold text-roseberry-900 mb-2">
+                Safely Tucked Away!
+            </h3>
+            <p class="text-sm text-roseberry-900/80 leading-relaxed mb-5">
+                No rush at all, love! Your coupon is safely tucked away until you want it.
+            </p>
+            <button
+                id="closeSaveModalBtn"
+                type="button"
+                class="w-full py-2.5 px-5 rounded-xl bg-roseberry-600 hover:bg-roseberry-700 text-white font-bold text-sm transition-colors cursor-pointer"
+            >
+                Okay, Thank You! 🥰
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- CUTE CONFIRMATION TOAST                   -->
+    <!-- ========================================= -->
+    <div
+        id="toastBox"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-roseberry-900 text-white text-xs sm:text-sm font-bold shadow-xl transition-all duration-300 opacity-0 translate-y-6 pointer-events-none whitespace-nowrap"
+    >
+        Message copied! 💕
+    </div>
+
+    <!-- ========================================= -->
+    <!-- INTERACTIVE LOGIC & ANIMATIONS            -->
+    <!-- ========================================= -->
+    <script>
+        (function () {
+            'use strict';
+
+            // DOM Element References
+            const ambientLayer = document.getElementById('ambientLayer');
+            const landingScreen = document.getElementById('landingScreen');
+            const redeemedScreen = document.getElementById('redeemedScreen');
+            const toggleRulesBtn = document.getElementById('toggleRulesBtn');
+            const rulesPanel = document.getElementById('rulesPanel');
+            const rulesChevron = document.getElementById('rulesChevron');
+            const redeemBtn = document.getElementById('redeemBtn');
+            const saveLaterBtn = document.getElementById('saveLaterBtn');
+            const saveModal = document.getElementById('saveModal');
+            const closeSaveModalBtn = document.getElementById('closeSaveModalBtn');
+            const redeemTimestamp = document.getElementById('redeemTimestamp');
+            const commandChips = document.querySelectorAll('.command-chip');
+            const customCommandInput = document.getElementById('customCommandInput');
+            const sendOrderBtn = document.getElementById('sendOrderBtn');
+            const shareActionsPanel = document.getElementById('shareActionsPanel');
+            const copyMessageBtn = document.getElementById('copyMessageBtn');
+            const whatsappShareLink = document.getElementById('whatsappShareLink');
+            const resetCouponBtn = document.getElementById('resetCouponBtn');
+            const toastBox = document.getElementById('toastBox');
+            const confettiCanvas = document.getElementById('confettiCanvas');
+
+            let selectedCommand = '';
+            let formattedRedeemedTime = '';
+            let toastTimeout = null;
+            let confettiAnimationId = null;
+
+            /**
+             * Shows a cute floating toast notification instead of alert()
+             */
+            function showToast(message) {
+                if (!toastBox) return;
+                toastBox.textContent = message;
+                toastBox.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+                toastBox.classList.add('opacity-100', 'translate-y-0');
+
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastBox.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+                    toastBox.classList.remove('opacity-100', 'translate-y-0');
+                }, 2800);
+            }
+
+            /**
+             * Creates gentle floating pastel hearts & sparkles in the background
+             */
+            function initAmbientHearts() {
+                const symbols = ['💖', '💕', '💗', '✨', '🤍', '🌸', '✦'];
+                const count = 18;
+
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'floating-item';
+                    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+                    const left = Math.random() * 100;
+                    const duration = 12 + Math.random() * 14;
+                    const delay = Math.random() * 14;
+                    const size = 14 + Math.random() * 16;
+                    const drift = (Math.random() - 0.5) * 60;
+
+                    el.style.left = `${left}%`;
+                    el.style.fontSize = `${size}px`;
+                    el.style.animationDuration = `${duration}s`;
+                    el.style.animationDelay = `-${delay}s`;
+                    el.style.setProperty('--drift', `${drift}px`);
+
+                    ambientLayer.appendChild(el);
+                }
+            }
+
+            /**
+             * Pure Canvas Confetti & Floating Heart Burst Animation
+             */
+            function triggerCelebrationConfetti() {
+                const ctx = confettiCanvas.getContext('2d');
+                if (!ctx) return;
+
+                // Match canvas size to current viewport
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+
+                const colors = ['#C9184A', '#FF4D6D', '#FFB3C6', '#E6B800', '#F2C94C', '#FFF0F3'];
+                const particles = [];
+                const particleCount = 110;
+
+                for (let i = 0; i < particleCount; i++) {
+                    const isHeart = Math.random() < 0.35;
+                    particles.push({
+                        x: confettiCanvas.width * 0.5 + (Math.random() - 0.5) * 140,
+                        y: confettiCanvas.height * 0.42,
+                        vx: (Math.random() - 0.5) * 14,
+                        vy: -Math.random() * 13 - 4,
+                        size: isHeart ? 14 + Math.random() * 10 : 6 + Math.random() * 6,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        rotation: Math.random() * 360,
+                        rotationSpeed: (Math.random() - 0.5) * 10,
+                        gravity: 0.28 + Math.random() * 0.12,
+                        opacity: 1,
+                        isHeart: isHeart
+                    });
+                }
+
+                if (confettiAnimationId) cancelAnimationFrame(confettiAnimationId);
+
+                function renderFrame() {
+                    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                    let activeParticles = 0;
+
+                    for (let i = 0; i < particles.length; i++) {
+                        const p = particles[i];
+                        if (p.opacity <= 0.02) continue;
+
+                        activeParticles++;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += p.gravity;
+                        p.vx *= 0.99;
+                        p.rotation += p.rotationSpeed;
+
+                        if (p.y > confettiCanvas.height * 0.72) {
+                            p.opacity -= 0.022;
+                        }
+
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, p.opacity);
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+
+                        if (p.isHeart) {
+                            ctx.font = `${p.size}px sans-serif`;
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText('💖', 0, 0);
+                        } else {
+                            ctx.fillStyle = p.color;
+                            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                        }
+
+                        ctx.restore();
+                    }
+
+                    if (activeParticles > 0) {
+                        confettiAnimationId = requestAnimationFrame(renderFrame);
+                    } else {
+                        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                    }
+                }
+
+                renderFrame();
+            }
+
+            /**
+             * Formats current date and time nicely for the official stamp
+             */
+            function getCurrentFormattedTimestamp() {
+                const now = new Date();
+                try {
+                    return now.toLocaleString('en-IN', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        hour12: true
+                    });
+                } catch (err) {
+                    return now.toLocaleString();
+                }
+            }
+
+            /**
+             * Builds the pre-filled message for Clipboard & WhatsApp
+             */
+            function buildOrderMessage() {
+                const commandText = customCommandInput.value.trim() || selectedCommand || 'Spoil me however you want today! 🥰';
+                return (
+                    `Yay!! I just officially REDEEMED my Yes Day Coupon! 💖\n\n` +
+                    `🎟 Code: LOVE-AKSHU-KAASHI-001\n` +
+                    `⏰ Redeemed: ${formattedRedeemedTime}\n\n` +
+                    `👑 My First Command for Akshu:\n` +
+                    `"${commandText}"\n\n` +
+                    `Report for duty immediately! 😘`
+                );
+            }
+
+            /**
+             * Updates the WhatsApp wa.me link with the latest message
+             */
+            function updateShareLinks() {
+                const message = buildOrderMessage();
+                whatsappShareLink.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            }
+
+            /**
+             * Copies text reliably using document.execCommand('copy') for iFrame compatibility
+             */
+            function copyTextToClipboard(text) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.select();
+
+                let copied = false;
+                try {
+                    copied = document.execCommand('copy');
+                } catch (err) {
+                    copied = false;
+                }
+                document.body.removeChild(textarea);
+                return copied;
+            }
+
+            // =========================================
+            // EVENT LISTENERS
+            // =========================================
+
+            // Expand / Collapse Rules Drawer
+            toggleRulesBtn.addEventListener('click', () => {
+                const isExpanded = toggleRulesBtn.getAttribute('aria-expanded') === 'true';
+                toggleRulesBtn.setAttribute('aria-expanded', String(!isExpanded));
+                rulesPanel.classList.toggle('hidden');
+                rulesChevron.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+            });
+
+            // "Not Yet, Save It" Sweet Modal
+            saveLaterBtn.addEventListener('click', () => {
+                saveModal.classList.remove('hidden');
+            });
+
+            closeSaveModalBtn.addEventListener('click', () => {
+                saveModal.classList.add('hidden');
+            });
+
+            saveModal.addEventListener('click', (e) => {
+                if (e.target === saveModal) {
+                    saveModal.classList.add('hidden');
+                }
+            });
+
+            // "Yes! Redeem My Coupon" Primary Action
+            redeemBtn.addEventListener('click', () => {
+                formattedRedeemedTime = getCurrentFormattedTimestamp();
+                redeemTimestamp.textContent = formattedRedeemedTime;
+
+                landingScreen.classList.add('hidden');
+                redeemedScreen.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                triggerCelebrationConfetti();
+                updateShareLinks();
+            });
+
+            // Quick-Select Command Chips
+            commandChips.forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    // Reset visual state of all chips
+                    commandChips.forEach((c) => {
+                        c.classList.remove('bg-roseberry-600', 'text-white', 'border-roseberry-600', 'shadow-sm');
+                        c.classList.add('bg-blush-50', 'text-roseberry-900', 'border-blush-300');
+                    });
+
+                    // Highlight active chip
+                    chip.classList.remove('bg-blush-50', 'text-roseberry-900', 'border-blush-300');
+                    chip.classList.add('bg-roseberry-600', 'text-white', 'border-roseberry-600', 'shadow-sm');
+
+                    selectedCommand = chip.getAttribute('data-command') || '';
+                    customCommandInput.value = selectedCommand;
+                    updateShareLinks();
+                });
+            });
+
+            // Keep WhatsApp link synced while typing custom text
+            customCommandInput.addEventListener('input', () => {
+                updateShareLinks();
+            });
+
+            // "Send My Order to Aks" Button
+            sendOrderBtn.addEventListener('click', () => {
+                updateShareLinks();
+                shareActionsPanel.classList.remove('hidden');
+                showToast('Order ready! Copy or send via WhatsApp 💌');
+                triggerCelebrationConfetti();
+            });
+
+            // Copy Message Button
+            copyMessageBtn.addEventListener('click', () => {
+                const message = buildOrderMessage();
+                const success = copyTextToClipboard(message);
+                if (success) {
+                    showToast('Copied! Now go send it to Akshu 💖');
+                } else {
+                    showToast('Could not copy automatically, please select text.');
+                }
+            });
+
+            // Reset / Preview Again Link
+            resetCouponBtn.addEventListener('click', () => {
+                redeemedScreen.classList.add('hidden');
+                landingScreen.classList.remove('hidden');
+                shareActionsPanel.classList.add('hidden');
+                customCommandInput.value = '';
+                selectedCommand = '';
+
+                commandChips.forEach((c) => {
+                    c.classList.remove('bg-roseberry-600', 'text-white', 'border-roseberry-600', 'shadow-sm');
+                    c.classList.add('bg-blush-50', 'text-roseberry-900', 'border-blush-300');
+                });
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Keep canvas responsive on resize
+            window.addEventListener('resize', () => {
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+            });
+
+            // Start ambient floating hearts on load
+            window.onload = function () {
+                initAmbientHearts();
+            };
+        })();
+    </script>
+</body>
+</html>
